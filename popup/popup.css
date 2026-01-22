@@ -1,0 +1,224 @@
+/* Popup-specific styles */
+
+body {
+  width: 380px;
+  min-height: 400px;
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 600px;
+}
+
+/* Header */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.popup-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Stats bar */
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 16px;
+  background: var(--primary-light);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-bar .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-bar .stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.stats-bar .stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* Group mode selector */
+.group-mode-selector {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.group-mode-selector select {
+  flex: 1;
+}
+
+/* Tab groups */
+.tab-groups {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.tab-groups .loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* Group section */
+.tab-group {
+  margin-bottom: 16px;
+}
+
+.tab-group .group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--background);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tab-group .group-header:hover {
+  background: var(--border);
+}
+
+.tab-group .group-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tab-group .group-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tab-group .group-count {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.tab-group .group-chevron {
+  transition: transform var(--transition);
+}
+
+.tab-group.collapsed .group-chevron {
+  transform: rotate(-90deg);
+}
+
+.tab-group .group-tabs {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tab-group.collapsed .group-tabs {
+  display: none;
+}
+
+/* Tab item in popup */
+.tab-item {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.tab-item .favicon {
+  width: 16px;
+  height: 16px;
+}
+
+.tab-item .tab-title {
+  font-size: 13px;
+}
+
+.tab-item .tab-url {
+  font-size: 11px;
+}
+
+.tab-item .tab-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.tab-item:hover .tab-actions {
+  opacity: 1;
+}
+
+.tab-item .tab-actions button {
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.tab-item .tab-actions button:hover {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.tab-item .tab-actions button.close:hover {
+  color: var(--error);
+}
+
+/* Footer */
+.popup-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.popup-footer button {
+  width: 100%;
+}
+
+/* Scrollbar styling */
+.tab-groups::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tab-groups::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tab-groups::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.tab-groups::-webkit-scrollbar-thumb:hover {
+  background: #BDBDBD;
+}

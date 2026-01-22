@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Manager - Dashboard</title>
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Tab Manager</h1>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="overview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Overview
+        </a>
+        <a href="#" class="nav-item" data-view="tabs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          All Tabs
+        </a>
+        <a href="#" class="nav-item" data-view="history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          History
+        </a>
+        <a href="#" class="nav-item" data-view="insights">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Insights
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" id="openOptions" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Overview View -->
+      <div id="overviewView" class="view active">
+        <header class="view-header">
+          <h2>Overview</h2>
+          <div class="header-actions">
+            <button id="refreshBtn" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <div class="stat-icon" style="background: #E3F2FD;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2196F3" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-value" id="statTotalTabs">0</div>
+            <div class="stat-label">Total Tabs</div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon" style="background: #FFF3E0;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div class="stat-value" id="statInactiveTabs">0</div>
+            <div class="stat-label">Inactive Tabs</div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon" style="background: #E8F5E9;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-value" id="statAvgInactive">0m</div>
+            <div class="stat-label">Avg. Inactive Time</div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon" style="background: #F3E5F5;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9C27B0" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div class="stat-value" id="statDomains">0</div>
+            <div class="stat-label">Unique Domains</div>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+          <div class="chart-card card">
+            <h3>Tabs by Category</h3>
+            <div id="categoryChart" class="chart-container"></div>
+          </div>
+          <div class="chart-card card">
+            <h3>Top Domains</h3>
+            <div id="domainChart" class="chart-container"></div>
+          </div>
+        </div>
+
+        <!-- Recent Inactive -->
+        <div class="recent-section card">
+          <h3>Recently Inactive</h3>
+          <div id="recentInactive" class="tab-list"></div>
+        </div>
+      </div>
+
+      <!-- All Tabs View -->
+      <div id="tabsView" class="view">
+        <header class="view-header">
+          <h2>All Tabs</h2>
+          <div class="header-actions">
+            <select id="tabsGroupMode">
+              <option value="domain">Group by Domain</option>
+              <option value="time">Group by Time</option>
+              <option value="category">Group by Category</option>
+            </select>
+            <input type="text" id="tabSearch" placeholder="Search tabs..." class="search-input">
+          </div>
+        </header>
+        <div id="allTabsList" class="tabs-container"></div>
+      </div>
+
+      <!-- History View -->
+      <div id="historyView" class="view">
+        <header class="view-header">
+          <h2>Tab History</h2>
+          <div class="header-actions">
+            <button id="exportHistory" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export
+            </button>
+          </div>
+        </header>
+        <div id="historyList" class="history-container"></div>
+      </div>
+
+      <!-- Insights View -->
+      <div id="insightsView" class="view">
+        <header class="view-header">
+          <h2>Insights</h2>
+        </header>
+        <div class="insights-grid">
+          <div class="insight-card card">
+            <h3>Summary</h3>
+            <div id="insightsSummary" class="insight-content"></div>
+          </div>
+          <div class="insight-card card">
+            <h3>Browsing Patterns</h3>
+            <div id="insightsPatterns" class="insight-content"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>

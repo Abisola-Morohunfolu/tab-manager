@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Manager - Settings</title>
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1>Tab Manager Settings</h1>
+      <p class="text-secondary">Configure how your tabs are tracked and organized</p>
+    </header>
+
+    <main class="options-content">
+      <!-- Inactivity Settings -->
+      <section class="settings-section">
+        <h2>Inactivity Detection</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="inactivityThreshold">Inactivity Threshold</label>
+            <p class="text-secondary text-small">Tabs are marked inactive after this duration</p>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="inactivityThreshold" min="5" max="120" step="5" value="30">
+            <span id="thresholdValue" class="setting-value">30 min</span>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="enableFocusTracking">Focus Tracking</label>
+            <p class="text-secondary text-small">Track when tabs gain/lose focus for better accuracy</p>
+          </div>
+          <div class="setting-control">
+            <label class="toggle">
+              <input type="checkbox" id="enableFocusTracking" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grouping Settings -->
+      <section class="settings-section">
+        <h2>Tab Grouping</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="groupingMode">Default Grouping Mode</label>
+            <p class="text-secondary text-small">How inactive tabs are organized</p>
+          </div>
+          <div class="setting-control">
+            <select id="groupingMode">
+              <option value="domain">By Domain</option>
+              <option value="time">By Time Period</option>
+              <option value="category">By Category</option>
+              <option value="custom">Custom Rules</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="autoGroupEnabled">Auto-Group Tabs</label>
+            <p class="text-secondary text-small">Automatically group inactive tabs in Chrome</p>
+          </div>
+          <div class="setting-control">
+            <label class="toggle">
+              <input type="checkbox" id="autoGroupEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Rules -->
+      <section class="settings-section">
+        <h2>Custom Grouping Rules</h2>
+        <p class="text-secondary mb-4">Create rules to group tabs based on domains, patterns, or keywords</p>
+
+        <div id="customRulesList" class="custom-rules-list">
+          <!-- Rules will be rendered here -->
+        </div>
+
+        <button id="addRuleBtn" class="btn btn-secondary mt-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Rule
+        </button>
+      </section>
+
+      <!-- Data Settings -->
+      <section class="settings-section">
+        <h2>Data & History</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="retentionDays">History Retention</label>
+            <p class="text-secondary text-small">How long to keep tab history data</p>
+          </div>
+          <div class="setting-control">
+            <select id="retentionDays">
+              <option value="7">7 days</option>
+              <option value="14">14 days</option>
+              <option value="30">30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Storage Used</label>
+            <p class="text-secondary text-small" id="storageUsed">Calculating...</p>
+          </div>
+          <div class="setting-control">
+            <button id="clearDataBtn" class="btn btn-danger">Clear All Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="options-footer">
+      <div id="saveStatus" class="save-status"></div>
+      <button id="saveBtn" class="btn btn-primary">Save Settings</button>
+    </footer>
+  </div>
+
+  <!-- Add Rule Modal -->
+  <div id="ruleModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Custom Rule</h3>
+        <button class="btn btn-icon" onclick="closeModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="ruleName">Rule Name</label>
+          <input type="text" id="ruleName" placeholder="e.g., Work Tabs">
+        </div>
+
+        <div class="form-group">
+          <label for="ruleType">Match Type</label>
+          <select id="ruleType">
+            <option value="domain">Domain List</option>
+            <option value="keyword">Keywords</option>
+            <option value="regex">Regular Expression</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="domainInput">
+          <label for="ruleDomains">Domains (one per line)</label>
+          <textarea id="ruleDomains" rows="4" placeholder="github.com&#10;gitlab.com"></textarea>
+        </div>
+
+        <div class="form-group hidden" id="keywordInput">
+          <label for="ruleKeywords">Keywords (one per line)</label>
+          <textarea id="ruleKeywords" rows="4" placeholder="project&#10;work"></textarea>
+        </div>
+
+        <div class="form-group hidden" id="regexInput">
+          <label for="rulePattern">Regex Pattern</label>
+          <input type="text" id="rulePattern" placeholder=".*\.example\.com">
+        </div>
+
+        <div class="form-group">
+          <label for="ruleColor">Group Color</label>
+          <input type="color" id="ruleColor" value="#2196F3">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button id="saveRuleBtn" class="btn btn-primary">Save Rule</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>
